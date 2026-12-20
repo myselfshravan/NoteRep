@@ -278,7 +278,7 @@ export default function NoterepBot_() {
               Experience lightning-fast responses with this AI Chatbot
               <span className="text-xs italic text-gray-500 dark:text-gray-100">
                 {' '}
-                Powered by Llama 3.1 8B
+                Powered by Groq
               </span>
             </p>
             <p className="mt-1 text-center text-xs text-gray-500 dark:text-gray-400">
