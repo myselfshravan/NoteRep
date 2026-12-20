@@ -2,7 +2,7 @@ name: CI
 
 # Builds the production bundle and boots it for a smoke test on every push to
 # main and every pull request. Needs no secrets: the smoke test never calls
-# Groq. Deploys are separate: see vercel-deploy.yml (#deploy commits).
+# Groq, and Firebase gets placeholder web config. Deploys are separate: see vercel-deploy.yml (#deploy commits).
 
 on:
   push:
@@ -24,6 +24,16 @@ jobs:
     timeout-minutes: 15
     env:
       NEXT_TELEMETRY_DISABLED: 1
+      # src/firebaseconfig.js initialises Firebase Auth at build time and
+      # rejects an empty API key. Placeholders satisfy that check; the build
+      # makes no Firebase calls, and the smoke test only does GETs.
+      NEXT_PUBLIC_FIREBASE_API_KEY: ci-placeholder
+      NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ci-placeholder
+      NEXT_PUBLIC_FIREBASE_PROJECT_ID: ci-placeholder
+      NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: ci-placeholder
+      NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ci-placeholder
+      NEXT_PUBLIC_FIREBASE_APP_ID: ci-placeholder
+      NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID: ci-placeholder
     steps:
       - name: Check out the repository
         uses: actions/checkout@v6

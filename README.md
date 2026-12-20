@@ -69,7 +69,7 @@ You need Node 24 (see `engines` in `package.json`) and npm.
 git clone https://github.com/githubhosting/NoteRep.git
 cd NoteRep
 npm ci
-cp .env.example .env.local   # optional: add GROQ_API_KEY to switch on the AI bots
+cp .env.example .env.local   # fill in your Firebase web config; GROQ_API_KEY is optional
 npm run dev                  # open http://localhost:3000
 ```
 
@@ -79,7 +79,7 @@ Check a production build the way CI does:
 npm run build && npm test
 ```
 
-The Firebase web config is read in `src/firebaseconfig.js`. Point it at your own Firebase project when you fork.
+The Firebase web config is read from `NEXT_PUBLIC_FIREBASE_*` variables in `src/firebaseconfig.js`. Point them at your own Firebase project when you fork; the build fails if the API key is empty.
 
 ## Configuration
 
@@ -87,6 +87,7 @@ The Firebase web config is read in `src/firebaseconfig.js`. Point it at your own
 | --- | --- | --- |
 | `GROQ_API_KEY` | Server only | Switches on the AI bots. Without it, `/api/chat` answers with an error and the rest of the site works as usual. |
 | `GROQ_MODELS` | Server only, optional | Comma-separated model fallback chain, tried in order. Default: `openai/gpt-oss-20b,openai/gpt-oss-120b`. |
+| `NEXT_PUBLIC_FIREBASE_*` | Browser (public) | Firebase web config: `API_KEY`, `AUTH_DOMAIN`, `PROJECT_ID`, `STORAGE_BUCKET`, `MESSAGING_SENDER_ID`, `APP_ID`, `MEASUREMENT_ID`. Required to build. |
 
 ## Deploy
 
