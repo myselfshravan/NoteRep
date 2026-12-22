@@ -6,7 +6,6 @@ import { ButtonLink } from '@/components/Button'
 import { Container } from '@/components/Container'
 import backgroundImage from '@/images/background.jpg'
 import darkbackgroundImage from '@/images/background-dark.jpg'
-import { check } from 'prettier'
 export function Calculla() {
   return (
     <>

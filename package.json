@@ -12,7 +12,8 @@
     "start": "next start",
     "lint": "next lint",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d build",
+    "test": "node --test test/smoke.test.mjs"
   },
   "browserslist": "defaults, not ie <= 11",
   "dependencies": {

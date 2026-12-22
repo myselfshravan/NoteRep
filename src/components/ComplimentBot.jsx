@@ -1,4 +1,4 @@
-import React, { use } from 'react'
+import React from 'react'
 import { useEffect, useState, useRef } from 'react'
 import firebase from 'firebase/compat/app'
 import 'firebase/compat/firestore'
@@ -308,7 +308,7 @@ const ComplimentAI = ({ studentData, onComplimentGenerated }) => {
       const response = await fetch(endpoint, { method: 'POST', headers, body })
       if (!response.ok) {
         const errorData = await response.json()
-        throw new Error(errorData.error || 'Failed to generate roast')
+        throw new Error(errorData.error || 'Failed to generate compliment')
       }
       const data = await response.json()
       const message = data.choices[0].message.content
@@ -378,11 +378,11 @@ const ComplimentAI = ({ studentData, onComplimentGenerated }) => {
         )
         toast.success(complimentAcknowledgments[rating])
       } else {
-        setError('Error: try generating a new roast to rate')
-        toast.error('Error: try generating a new roast to rate')
+        setError('Error: try generating a new compliment to rate')
+        toast.error('Error: try generating a new compliment to rate')
       }
     } else {
-      setError('Error: No roasts available to rate')
+      setError('Error: No compliments available to rate')
     }
   }
 
